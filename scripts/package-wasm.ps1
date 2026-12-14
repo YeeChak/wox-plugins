@@ -37,6 +37,9 @@ try {
                 $check.GetEntry('plugin.json').Length -ne (Get-Item $manifest).Length) { throw "Invalid archive $archive" }
         } finally { $check.Dispose() }
         Write-Output $archive
+        $latest = Join-Path $out "Wox.Plugin.$name.wox"
+        Copy-Item -LiteralPath $archive -Destination $latest -Force
+        Write-Output $latest
         if ($Install) {
             $folder = "$([guid]$info.Id)@$([version]$info.Version)"
             $dest = Join-Path $PluginDirectory $folder
