@@ -1,0 +1,798 @@
+{
+  "Id": "f7b51c3e-633a-4f4a-9842-f6c3a7fd94fa",
+  "Name": "i18n:plugin_name",
+  "Author": "YeeChak",
+  "Version": "2.0.0",
+  "MinWoxVersion": "2.5.2",
+  "Runtime": "WASM",
+  "Description": "i18n:plugin_description",
+  "Website": "https://raindrop.io",
+  "Icon": "base64:data:image/png;base64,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",
+  "TriggerKeywords": [
+    "rd"
+  ],
+  "SupportedOS": [
+    "Windows",
+    "Linux",
+    "Darwin"
+  ],
+  "Features": [
+    {
+      "Name": "queryEnv",
+      "Params": {
+        "requireActiveBrowserUrl": "true"
+      }
+    },
+    {
+      "Name": "mru",
+      "Params": {
+        "HashBy": "identityKey"
+      }
+    },
+    {
+      "Name": "ignoreAutoScore"
+    }
+  ],
+  "Commands": [
+    {
+      "Command": "recent",
+      "Aliases": [
+        "最近"
+      ],
+      "Description": "i18n:cmd_recent"
+    },
+    {
+      "Command": "folders",
+      "Aliases": [
+        "collections",
+        "收藏夹"
+      ],
+      "Description": "i18n:cmd_folders",
+      "QueryHint": {
+        "Elements": [
+          {
+            "Id": "name",
+            "Kind": "argument",
+            "Placeholder": "i18n:hint_folder",
+            "Required": false
+          }
+        ]
+      }
+    },
+    {
+      "Command": "tags",
+      "Aliases": [
+        "标签"
+      ],
+      "Description": "i18n:cmd_tags",
+      "QueryHint": {
+        "Elements": [
+          {
+            "Id": "name",
+            "Kind": "argument",
+            "Placeholder": "i18n:hint_tag",
+            "Required": false
+          }
+        ]
+      }
+    },
+    {
+      "Command": "unsorted",
+      "Aliases": [
+        "未分类"
+      ],
+      "Description": "i18n:cmd_unsorted"
+    },
+    {
+      "Command": "trash",
+      "Aliases": [
+        "回收站"
+      ],
+      "Description": "i18n:cmd_trash"
+    },
+    {
+      "Command": "save",
+      "Aliases": [
+        "add",
+        "收藏"
+      ],
+      "Description": "i18n:cmd_save",
+      "QueryHint": {
+        "Elements": [
+          {
+            "Id": "url",
+            "Kind": "argument",
+            "Placeholder": "i18n:hint_url",
+            "Required": false
+          }
+        ]
+      }
+    },
+    {
+      "Command": "sync",
+      "Aliases": [
+        "refresh",
+        "刷新",
+        "同步"
+      ],
+      "Description": "i18n:cmd_sync"
+    }
+  ],
+  "SettingDefinitions": [
+    {
+      "Type": "checkbox",
+      "Value": {
+        "Key": "diskCache",
+        "Label": "i18n:disk_cache",
+        "DefaultValue": "false",
+        "Tooltip": "i18n:disk_cache_tip"
+      }
+    },
+    {
+      "Type": "password",
+      "IsPlatformSpecific": false,
+      "Value": {
+        "Key": "apiToken",
+        "Label": "i18n:setting_api_token",
+        "DefaultValue": "",
+        "Tooltip": "i18n:setting_api_token_tip",
+        "MaxLines": 1,
+        "Style": {
+          "Width": 420
+        },
+        "Validators": [
+          {
+            "Type": "not_empty",
+            "Value": {}
+          }
+        ]
+      }
+    },
+    {
+      "Type": "textbox",
+      "IsPlatformSpecific": false,
+      "Value": {
+        "Key": "defaultSaveCollection",
+        "Label": "i18n:folder_setting",
+        "Tooltip": "i18n:folder_tip",
+        "DefaultValue": ""
+      }
+    },
+    {
+      "Type": "select",
+      "IsPlatformSpecific": false,
+      "Value": {
+        "Key": "defaultAction",
+        "Label": "i18n:setting_default_action",
+        "DefaultValue": "open",
+        "Tooltip": "i18n:setting_default_action_tip",
+        "IsMulti": false,
+        "Options": [
+          {
+            "Label": "i18n:action_open",
+            "Value": "open"
+          },
+          {
+            "Label": "i18n:action_copy_url",
+            "Value": "copy_url"
+          },
+          {
+            "Label": "i18n:action_copy_md",
+            "Value": "copy_md"
+          },
+          {
+            "Label": "i18n:action_copy_title",
+            "Value": "copy_title"
+          }
+        ],
+        "Validators": [],
+        "Style": {
+          "Width": 240
+        }
+      }
+    },
+    {
+      "Type": "checkbox",
+      "Value": {
+        "Key": "useLastCollection",
+        "Label": "i18n:setting_use_last_collection",
+        "DefaultValue": "false",
+        "Tooltip": "i18n:setting_use_last_collection_tip"
+      }
+    },
+    {
+      "Type": "textbox",
+      "IsPlatformSpecific": false,
+      "Value": {
+        "Key": "syncIntervalSec",
+        "Label": "i18n:setting_sync_interval",
+        "DefaultValue": "60",
+        "Tooltip": "i18n:setting_sync_interval_tip",
+        "Suffix": "s",
+        "MaxLines": 1,
+        "Style": {
+          "Width": 160
+        },
+        "Validators": [
+          {
+            "Type": "is_number",
+            "Value": {
+              "IsInteger": true,
+              "IsFloat": false
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "QueryRequirements": {
+    "AnyQuery": [
+      {
+        "SettingKey": "apiToken",
+        "Message": "i18n:req_api_token"
+      }
+    ]
+  },
+  "I18n": {
+    "en_US": {
+      "disk_cache": "Enable plain-text disk cache",
+      "disk_cache_tip": "Reduce resyncs and allow offline search. Disabling keeps existing files but uses memory only.",
+      "lang_code": "en_US",
+      "plugin_name": "Raindrop.io",
+      "plugin_description": "Instant local-first search, browse, star, and save bookmarks in Raindrop.io.",
+      "cmd_recent": "Browse recent bookmarks",
+      "cmd_folders": "Browse collections",
+      "cmd_tags": "Browse tags",
+      "cmd_unsorted": "Browse unsorted bookmarks",
+      "cmd_trash": "Browse Trash bookmarks",
+      "cmd_save": "Save active browser tab or URL",
+      "cmd_sync": "Rebuild local bookmark search index",
+      "hint_folder": "Collection name or ID",
+      "hint_tag": "Tag name",
+      "hint_url": "URL, #tags, or custom title",
+      "setting_api_token": "Raindrop.io API Token",
+      "setting_api_token_tip": "Create a Test token in Raindrop.io Integrations settings and paste it here.",
+      "setting_default_collection": "Default save collection",
+      "setting_default_collection_tip": "Collection used when saving bookmarks without an explicit collection filter.",
+      "setting_default_action": "Default Enter action",
+      "setting_default_action_tip": "Action triggered when pressing Enter on a bookmark.",
+      "setting_use_last_collection": "Remember last selected collection",
+      "setting_use_last_collection_tip": "Keep the last collection chosen in the filter bar for subsequent searches.",
+      "setting_sync_interval": "Background sync interval",
+      "setting_sync_interval_tip": "Minimum seconds between automatic incremental syncs (15–3600). Full reconciliation runs every 15 minutes.",
+      "req_api_token": "Please enter your Raindrop.io API Token.",
+      "group_recent": "Recent Bookmarks",
+      "group_quick": "Quick Actions",
+      "all_collections": "All Collections",
+      "unsorted": "Unsorted",
+      "trash": "Trash",
+      "collection_fallback": "Collection {id}",
+      "collection_unknown": "Unknown Collection",
+      "ref_collection": "Collection",
+      "ref_type": "Type",
+      "ref_sort": "Sort",
+      "ref_save_collection": "Save To",
+      "type_all": "All Types",
+      "type_link": "Links",
+      "type_article": "Articles",
+      "type_image": "Images",
+      "type_video": "Videos",
+      "type_document": "Documents",
+      "type_audio": "Audio",
+      "sort_auto": "Relevance",
+      "sort_newest": "Newest",
+      "sort_oldest": "Oldest",
+      "sort_title_asc": "Title A-Z",
+      "sort_title_desc": "Title Z-A",
+      "sort_domain": "Domain",
+      "tail_favorite": "Starred",
+      "tail_broken": "Broken Link",
+      "tail_count": "{n} items",
+      "tail_indexed": "{n} indexed",
+      "tail_syncing": "Syncing...",
+      "sync_title": "Sync Raindrop.io Local Index",
+      "sync_subtitle_ready": "{n} bookmarks cached locally · Last sync {time}",
+      "sync_subtitle_partial": "{n} / {total} bookmarks cached locally · Last sync {time}",
+      "sync_subtitle_empty": "Local index not built yet · Press Enter to sync up to 1,000 bookmarks",
+      "sync_subtitle_syncing": "Background sync is currently running...",
+      "sync_action": "Sync Now",
+      "sync_in_progress": "Syncing Raindrop.io bookmarks...",
+      "sync_done": "Synced {n} bookmarks ({c} collections)",
+      "action_open": "Open URL",
+      "action_copy_url": "Copy URL",
+      "action_copy_md": "Copy as Markdown",
+      "action_copy_title": "Copy Title",
+      "action_open_raindrop": "Open in Raindrop.io",
+      "action_edit": "Edit Bookmark…",
+      "action_toggle_favorite": "Toggle Star",
+      "action_browse_collection": "Browse Collection",
+      "action_delete": "Move to Trash",
+      "action_view": "Browse",
+      "action_copy_tag": "Copy Tag",
+      "action_save": "Save to Raindrop.io",
+      "action_save_with_details": "Save with Details…",
+      "save_title": "Save to {collection}",
+      "save_invalid_title": "Enter a valid HTTP or HTTPS URL",
+      "save_missing_title": "Active browser URL unavailable",
+      "save_missing_subtitle": "Connect the Wox browser extension or paste a URL after the command (optional #tags and title).",
+      "save_saving": "Saving {target} to Raindrop.io...",
+      "save_success": "Saved to {collection} · {title}",
+      "browse_folder_subtitle": "Open bookmarks in this collection",
+      "prev_page": "Previous Page",
+      "next_page": "Next Page",
+      "page_label": "Page {n}",
+      "empty_title": "No matching bookmarks",
+      "empty_subtitle": "Try another keyword or clear active filters.",
+      "error_query_title": "Raindrop.io query failed",
+      "toast_copied_url": "URL copied",
+      "toast_copied_md": "Markdown link copied",
+      "toast_copied_tag": "Copied #{tag}",
+      "toast_starred": "Starred · {title}",
+      "toast_unstarred": "Removed star · {title}",
+      "toast_deleted": "Moved to Trash · {title}",
+      "toast_action_failed": "Action failed. Please try again.",
+      "preview_url": "URL",
+      "preview_collection": "Collection",
+      "preview_type": "Type",
+      "preview_tags": "Tags",
+      "preview_created": "Created",
+      "preview_updated": "Updated",
+      "preview_status": "Status",
+      "preview_note": "Note",
+      "preview_highlights": "Highlights",
+      "err_settings_read": "Unable to read plugin settings. Please try again.",
+      "err_token_missing": "Please configure your Raindrop.io API Token in Wox plugin settings.",
+      "err_token_invalid": "Invalid API Token format. Please paste the full token again.",
+      "err_cancelled": "Operation cancelled.",
+      "err_save_unconfirmed": "Could not confirm whether the bookmark was saved. Check recent bookmarks before retrying.",
+      "err_timeout": "Connection to Raindrop.io timed out. Please try again.",
+      "err_network": "Unable to reach Raindrop.io. Check your network connection.",
+      "err_unauthorized": "Raindrop.io rejected the API Token. Please verify it in settings.",
+      "err_not_found": "The collection or bookmark no longer exists.",
+      "err_rate_limit": "Raindrop.io rate limit reached. Please wait a moment.",
+      "err_unknown": "Raindrop.io could not complete the request. Please try again later.",
+      "err_bad_payload": "Raindrop.io returned an unreadable response.",
+      "err_invalid_url": "Invalid URL. Only HTTP and HTTPS URLs are supported.",
+      "err_browser_launch": "Failed to launch the default browser.",
+      "tool_search_bookmarks": "Search Raindrop.io bookmarks by keyword, tag, collection, type, sort order, and page.",
+      "tool_list_collections": "List Raindrop.io collections with full hierarchy paths and bookmark counts.",
+      "tool_list_tags": "List Raindrop.io tags and their bookmark counts.",
+      "tool_save_bookmark": "Save a URL to Raindrop.io with optional collection ID, tags, title, and note.",
+      "tool_get_bookmark_details": "Get full details of a Raindrop.io bookmark by its numeric ID.",
+      "tool_update_bookmark": "Update a Raindrop.io bookmark's link, title, tags, collection, excerpt, or note.",
+      "tool_delete_bookmark": "Move a Raindrop.io bookmark to Trash by its numeric ID.",
+      "sync": "Sync now",
+      "loading": "Syncing…",
+      "empty": "No matches",
+      "config": "Check server and token settings",
+      "error": "Request failed",
+      "done": "Saved",
+      "edit": "Edit",
+      "delete": "Delete",
+      "confirm": "Type DELETE to confirm",
+      "tags": "Tags",
+      "all": "All",
+      "sort": "Sort",
+      "auto": "Relevance",
+      "created": "Created",
+      "updated": "Updated",
+      "next": "Next page",
+      "view": "View",
+      "create": "Create memo",
+      "content": "Content",
+      "append": "Append",
+      "pin": "Pin",
+      "unpin": "Unpin",
+      "archive": "Archive",
+      "restore": "Restore",
+      "visibility": "Visibility",
+      "PRIVATE": "Private",
+      "PROTECTED": "Workspace",
+      "PUBLIC": "Public",
+      "copy_link": "Copy link",
+      "access": "Allow server access and sync",
+      "search_memos": "Search local memos",
+      "create_memo": "Create a memo",
+      "update_memo": "Update a memo",
+      "delete_memo": "Delete a memo",
+      "collection": "Collection",
+      "folder_setting": "Default collection name or ID",
+      "folder_tip": "Enter a unique name or ID. Leave blank for Unsorted.",
+      "favorite": "Star",
+      "unfavorite": "Remove star",
+      "link": "URL",
+      "title": "Title",
+      "note": "Note",
+      "excerpt": "Excerpt",
+      "details": "Save with details",
+      "save": "Save",
+      "invalid": "Check form fields or collection",
+      "cache_error": "Could not write local cache"
+    },
+    "zh_CN": {
+      "disk_cache": "启用本地明文缓存",
+      "disk_cache_tip": "减少重新同步，允许离线搜索。关闭后仅使用内存，已生成的缓存文件仍会保留。",
+      "lang_code": "zh_CN",
+      "plugin_name": "Raindrop.io",
+      "plugin_description": "毫秒级本地索引搜索、浏览、星标并收藏网页到 Raindrop.io。",
+      "cmd_recent": "浏览最近收藏",
+      "cmd_folders": "浏览收藏夹",
+      "cmd_tags": "按标签浏览",
+      "cmd_unsorted": "浏览未分类收藏",
+      "cmd_trash": "浏览回收站收藏",
+      "cmd_save": "收藏当前网页或指定网址",
+      "cmd_sync": "重建本地收藏搜索索引",
+      "hint_folder": "收藏夹名称或 ID",
+      "hint_tag": "标签名称",
+      "hint_url": "网址、#标签 或自定义标题",
+      "setting_api_token": "Raindrop.io API Token",
+      "setting_api_token_tip": "在 Raindrop.io 的 Integrations 设置中创建 Test token，并粘贴到这里。",
+      "setting_default_collection": "默认收藏夹",
+      "setting_default_collection_tip": "未指定筛选收藏夹时，快捷收藏默认保存到的位置。",
+      "setting_default_action": "默认回车动作",
+      "setting_default_action_tip": "选中书签后按回车默认执行的操作。",
+      "setting_use_last_collection": "记住上次筛选的收藏夹",
+      "setting_use_last_collection_tip": "开启后，下次搜索默认沿用上次在筛选栏选择的收藏夹。",
+      "setting_sync_interval": "后台同步间隔",
+      "setting_sync_interval_tip": "自动增量同步的最小间隔秒数（15–3600 秒）；每 15 分钟自动执行一次全量校验。",
+      "req_api_token": "请填写 Raindrop.io API Token。",
+      "group_recent": "最近收藏",
+      "group_quick": "快捷操作",
+      "all_collections": "全部收藏夹",
+      "unsorted": "未分类",
+      "trash": "回收站",
+      "collection_fallback": "收藏夹 {id}",
+      "collection_unknown": "未知收藏夹",
+      "ref_collection": "收藏夹",
+      "ref_type": "类型",
+      "ref_sort": "排序",
+      "ref_save_collection": "保存到",
+      "type_all": "全部类型",
+      "type_link": "网页链接",
+      "type_article": "文章",
+      "type_image": "图片",
+      "type_video": "视频",
+      "type_document": "文档",
+      "type_audio": "音频",
+      "sort_auto": "智能相关度",
+      "sort_newest": "最新收藏",
+      "sort_oldest": "最早收藏",
+      "sort_title_asc": "标题 A-Z",
+      "sort_title_desc": "标题 Z-A",
+      "sort_domain": "域名",
+      "tail_favorite": "星标",
+      "tail_broken": "链接失效",
+      "tail_count": "{n} 条收藏",
+      "tail_indexed": "已索引 {n} 条",
+      "tail_syncing": "同步中...",
+      "sync_title": "同步 Raindrop.io 本地索引",
+      "sync_subtitle_ready": "本地已缓存 {n} 条收藏 · 上次同步 {time}",
+      "sync_subtitle_partial": "本地已缓存 {n} / {total} 条收藏 · 上次同步 {time}",
+      "sync_subtitle_empty": "尚未建立本地索引 · 按回车同步最近最多 1,000 条收藏",
+      "sync_subtitle_syncing": "后台索引同步正在进行中...",
+      "sync_action": "立即同步",
+      "sync_in_progress": "正在同步 Raindrop.io 收藏索引...",
+      "sync_done": "同步完成 · {n} 条收藏（{c} 个收藏夹）",
+      "action_open": "打开原网页",
+      "action_copy_url": "复制链接",
+      "action_copy_md": "复制 Markdown 链接",
+      "action_copy_title": "复制标题",
+      "action_open_raindrop": "在 Raindrop.io 中查看",
+      "action_edit": "编辑书签…",
+      "action_toggle_favorite": "切换星标",
+      "action_browse_collection": "浏览所在收藏夹",
+      "action_delete": "移入回收站",
+      "action_view": "查看",
+      "action_copy_tag": "复制标签",
+      "action_save": "添加到 Raindrop.io",
+      "action_save_with_details": "填写详情后保存…",
+      "save_title": "收藏到 {collection}",
+      "save_invalid_title": "请输入有效的 HTTP 或 HTTPS 网址",
+      "save_missing_title": "Wox 未取得当前标签页地址",
+      "save_missing_subtitle": "可连接 Wox 浏览器扩展，或在命令后粘贴网址（支持 #标签 和自定义标题）。",
+      "save_saving": "正在保存 {target} 到 Raindrop.io...",
+      "save_success": "已保存到 {collection} · {title}",
+      "browse_folder_subtitle": "浏览此收藏夹中的内容",
+      "prev_page": "上一页",
+      "next_page": "下一页",
+      "page_label": "第 {n} 页",
+      "empty_title": "没有找到匹配的收藏",
+      "empty_subtitle": "可更换关键词，或清除筛选条件后重试。",
+      "error_query_title": "Raindrop.io 查询失败",
+      "toast_copied_url": "已复制链接",
+      "toast_copied_md": "已复制 Markdown 链接",
+      "toast_copied_tag": "已复制 #{tag}",
+      "toast_starred": "已添加星标 · {title}",
+      "toast_unstarred": "已取消星标 · {title}",
+      "toast_deleted": "已移入回收站 · {title}",
+      "toast_action_failed": "操作失败，请重试。",
+      "preview_url": "链接",
+      "preview_collection": "收藏夹",
+      "preview_type": "类型",
+      "preview_tags": "标签",
+      "preview_created": "收藏时间",
+      "preview_updated": "更新时间",
+      "preview_status": "状态",
+      "preview_note": "备注",
+      "preview_highlights": "高亮摘录",
+      "err_settings_read": "无法读取插件设置，请重试。",
+      "err_token_missing": "请先在 Wox 的 Raindrop.io 插件设置中填写 API Token。",
+      "err_token_invalid": "API Token 格式有误，请重新粘贴完整令牌。",
+      "err_cancelled": "操作已取消。",
+      "err_save_unconfirmed": "无法确认收藏是否成功，请先查看最近收藏再重试。",
+      "err_timeout": "连接 Raindrop.io 超时，请重试。",
+      "err_network": "无法连接 Raindrop.io，请检查网络后重试。",
+      "err_unauthorized": "Raindrop.io 未授权，请检查 API Token。",
+      "err_not_found": "该收藏夹或收藏已不存在。",
+      "err_rate_limit": "Raindrop.io 请求过于频繁，请稍后重试。",
+      "err_unknown": "Raindrop.io 暂时无法返回结果，请稍后重试。",
+      "err_bad_payload": "Raindrop.io 返回了无法读取的数据。",
+      "err_invalid_url": "网址无效，仅支持 HTTP 和 HTTPS 链接。",
+      "err_browser_launch": "浏览器启动失败。",
+      "tool_search_bookmarks": "搜索 Raindrop.io 收藏，支持关键词、标签、收藏夹、类型、排序和分页。",
+      "tool_list_collections": "列出 Raindrop.io 所有收藏夹及其层级路径和收藏数量。",
+      "tool_list_tags": "列出 Raindrop.io 所有标签及其收藏数量。",
+      "tool_save_bookmark": "保存网页到 Raindrop.io，支持指定收藏夹 ID、标签、自定义标题和备注。",
+      "tool_get_bookmark_details": "根据数字 ID 获取 Raindrop.io 收藏的完整详情。",
+      "tool_update_bookmark": "更新 Raindrop.io 收藏的链接、标题、标签、收藏夹、摘要或备注。",
+      "tool_delete_bookmark": "根据数字 ID 将 Raindrop.io 收藏移入回收站。",
+      "sync": "立即同步",
+      "loading": "正在同步…",
+      "empty": "无匹配结果",
+      "config": "请检查服务器和令牌设置",
+      "error": "请求失败",
+      "done": "操作成功",
+      "edit": "编辑",
+      "delete": "删除",
+      "confirm": "输入 DELETE 确认删除",
+      "tags": "标签",
+      "all": "全部",
+      "sort": "排序",
+      "auto": "相关度",
+      "created": "创建时间",
+      "updated": "更新时间",
+      "next": "下一页",
+      "view": "查看",
+      "create": "创建笔记",
+      "content": "内容",
+      "append": "追加",
+      "pin": "置顶",
+      "unpin": "取消置顶",
+      "archive": "归档",
+      "restore": "恢复",
+      "visibility": "可见性",
+      "PRIVATE": "私密",
+      "PROTECTED": "工作区",
+      "PUBLIC": "公开",
+      "copy_link": "复制链接",
+      "access": "允许访问服务器并同步",
+      "search_memos": "搜索本地笔记",
+      "create_memo": "创建笔记",
+      "update_memo": "更新笔记",
+      "delete_memo": "删除笔记",
+      "collection": "收藏夹",
+      "folder_setting": "默认收藏夹名或 ID",
+      "folder_tip": "填写唯一名称或 ID，留空保存到未分类。",
+      "favorite": "加星",
+      "unfavorite": "取消星标",
+      "link": "网址",
+      "title": "标题",
+      "note": "备注",
+      "excerpt": "摘要",
+      "details": "填写详情并保存",
+      "save": "保存",
+      "invalid": "请检查表单字段或收藏夹",
+      "cache_error": "无法写入本地缓存"
+    }
+  },
+  "Entry": "wox_plugin_raindrop.wasm",
+  "Permissions": {
+    "Capabilities": [
+      "alarm",
+      "open_url",
+      "clipboard_write",
+      "plugin_tools",
+      "query_env"
+    ],
+    "Network": [
+      "api.raindrop.io"
+    ]
+  },
+  "PluginTools": [
+    {
+      "Name": "search_bookmarks",
+      "Handler": "search_bookmarks",
+      "Description": "i18n:tool_search_bookmarks",
+      "InputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string"
+          },
+          "collection_id": {
+            "type": "integer"
+          },
+          "type": {
+            "type": "string"
+          },
+          "sort": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      },
+      "OutputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    {
+      "Name": "list_collections",
+      "Handler": "list_collections",
+      "Description": "i18n:tool_list_collections",
+      "InputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "OutputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    {
+      "Name": "list_tags",
+      "Handler": "list_tags",
+      "Description": "i18n:tool_list_tags",
+      "InputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "OutputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    {
+      "Name": "save_bookmark",
+      "Handler": "save_bookmark",
+      "Description": "i18n:tool_save_bookmark",
+      "InputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "note": {
+            "type": "string"
+          },
+          "collection_id": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "url"
+        ]
+      },
+      "OutputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    {
+      "Name": "get_bookmark_details",
+      "Handler": "get_bookmark_details",
+      "Description": "i18n:tool_get_bookmark_details",
+      "InputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      },
+      "OutputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    {
+      "Name": "update_bookmark",
+      "Handler": "update_bookmark",
+      "Description": "i18n:tool_update_bookmark",
+      "InputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "link": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "note": {
+            "type": "string"
+          },
+          "excerpt": {
+            "type": "string"
+          },
+          "collection_id": {
+            "type": "integer"
+          },
+          "important": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      },
+      "OutputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    {
+      "Name": "delete_bookmark",
+      "Handler": "delete_bookmark",
+      "Description": "i18n:tool_delete_bookmark",
+      "InputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      },
+      "OutputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    }
+  ]
+}
