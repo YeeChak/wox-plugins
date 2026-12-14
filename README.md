@@ -7,8 +7,8 @@
 | 插件 | 试一试 | 功能 | 平台 |
 | --- | --- | --- | --- |
 | [Window Walker](plugins/Wox.Plugin.WindowSwitcher.py) | `ww 微信`、`ww back` | 按标题、应用名、拼音或首字母切换窗口，支持预览和跨虚拟桌面操作 | Windows |
-| [Memos](plugins/Wox.Plugin.Memos.js) | `mm new`、`mm tags` | 速记、搜索、编辑与归档，也可用 `memo` 触发 | Windows / macOS / Linux |
-| [Raindrop.io](plugins/Wox.Plugin.RaindropIO.js) | `rd recent`、`rd save` | 搜索书签、浏览收藏夹、收藏网页 | Windows / macOS / Linux |
+| [Memos](plugins/Wox.Plugin.Memos.js) | `mm new`、`mm tags` | 速记、搜索、编辑、归档与图片附件预览，也可用 `memo` 触发 | Windows / macOS / Linux |
+| [Raindrop.io](plugins/Wox.Plugin.RaindropIO.js) | `rd recent`、`rd save` | 搜索书签、浏览收藏夹与回收站、编辑和收藏网页 | Windows / macOS / Linux |
 | [Decision Router](plugins/Wox.Plugin.DecisionRouter.py) | `dr 搜索书签里的 Python` | 根据已安装的插件推荐操作，也可用 `ask` 触发 | Windows / macOS / Linux |
 
 ## 安装与更新
@@ -27,7 +27,7 @@
 - **Raindrop.io** 在 Raindrop.io 的 Integrations 设置里创建 Test token，填入插件设置。输入 `rd sync` 更新索引。
 - **Decision Router** 按路由模式配置 Liquid 或 SubQ 的 API 密钥。**全局路由默认开启**，符合条件的查询文本和插件选项可能发送给模型服务。仅希望手动触发时，请关闭「全局识别自然语言指令」。额外上下文共享默认关闭，开启后可能发送应用名、页面路径、选区片段及搜索结果摘要。
 
-Memos 和 Raindrop.io 默认使用内存索引。启用「启用本地明文缓存」后可在重启后复用索引，缓存可能包含笔记正文或书签。关闭该选项会停止读写，旧文件仍会保留。Memos 和 Decision Router 的远程接口须使用 HTTPS，本机回环地址允许 HTTP。
+Memos 和 Raindrop.io 默认使用内存索引。启用「启用本地明文缓存」后可在重启后复用索引，缓存可能包含笔记正文或书签。关闭该选项会停止读写，旧文件仍会保留。Memos 默认开启「预览区显示图片附件」，会在插件缓存目录中本地缓存同源图片附件以供预览（鉴权信息仅发送至已配置的 Memos 实例），不需要时可在设置中关闭。Memos 和 Decision Router 的远程接口须使用 HTTPS，本机回环地址允许 HTTP。
 
 提交问题时请注明 Wox 版本、操作系统、插件版本及复现步骤。请先移除访问令牌、私人链接和笔记正文。
 

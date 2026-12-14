@@ -2,7 +2,7 @@
 //   "Id": "f7b51c3e-633a-4f4a-9842-f6c3a7fd94fa",
 //   "Name": "i18n:plugin_name",
 //   "Author": "YeeChak",
-//   "Version": "1.3.0",
+//   "Version": "1.4.0",
 //   "MinWoxVersion": "2.4.5",
 //   "Runtime": "NODEJS",
 //   "Description": "i18n:plugin_description",
@@ -65,6 +65,11 @@
 //       "Description": "i18n:cmd_unsorted"
 //     },
 //     {
+//       "Command": "trash",
+//       "Aliases": ["回收站"],
+//       "Description": "i18n:cmd_trash"
+//     },
+//     {
 //       "Command": "save",
 //       "Aliases": ["add", "收藏"],
 //       "Description": "i18n:cmd_save",
@@ -113,6 +118,34 @@
 //       }
 //     },
 //     {
+//       "Type": "select",
+//       "IsPlatformSpecific": false,
+//       "Value": {
+//         "Key": "defaultAction",
+//         "Label": "i18n:setting_default_action",
+//         "DefaultValue": "open",
+//         "Tooltip": "i18n:setting_default_action_tip",
+//         "IsMulti": false,
+//         "Options": [
+//           { "Label": "i18n:action_open", "Value": "open" },
+//           { "Label": "i18n:action_copy_url", "Value": "copy_url" },
+//           { "Label": "i18n:action_copy_md", "Value": "copy_md" },
+//           { "Label": "i18n:action_copy_title", "Value": "copy_title" }
+//         ],
+//         "Validators": [],
+//         "Style": { "Width": 240 }
+//       }
+//     },
+//     {
+//       "Type": "checkbox",
+//       "Value": {
+//         "Key": "useLastCollection",
+//         "Label": "i18n:setting_use_last_collection",
+//         "DefaultValue": "false",
+//         "Tooltip": "i18n:setting_use_last_collection_tip"
+//       }
+//     },
+//     {
 //       "Type": "textbox",
 //       "IsPlatformSpecific": false,
 //       "Value": {
@@ -148,6 +181,7 @@
 //       "cmd_folders": "Browse collections",
 //       "cmd_tags": "Browse tags",
 //       "cmd_unsorted": "Browse unsorted bookmarks",
+//       "cmd_trash": "Browse Trash bookmarks",
 //       "cmd_save": "Save active browser tab or URL",
 //       "cmd_sync": "Rebuild local bookmark search index",
 //       "hint_folder": "Collection name or ID",
@@ -157,6 +191,10 @@
 //       "setting_api_token_tip": "Create a Test token in Raindrop.io Integrations settings and paste it here.",
 //       "setting_default_collection": "Default save collection",
 //       "setting_default_collection_tip": "Collection used when saving bookmarks without an explicit collection filter.",
+//       "setting_default_action": "Default Enter action",
+//       "setting_default_action_tip": "Action triggered when pressing Enter on a bookmark.",
+//       "setting_use_last_collection": "Remember last selected collection",
+//       "setting_use_last_collection_tip": "Keep the last collection chosen in the filter bar for subsequent searches.",
 //       "setting_sync_interval": "Background sync interval",
 //       "setting_sync_interval_tip": "Minimum seconds between automatic incremental syncs (15–3600). Full reconciliation runs every 15 minutes.",
 //       "req_api_token": "Please enter your Raindrop.io API Token.",
@@ -164,6 +202,7 @@
 //       "group_quick": "Quick Actions",
 //       "all_collections": "All Collections",
 //       "unsorted": "Unsorted",
+//       "trash": "Trash",
 //       "collection_fallback": "Collection {id}",
 //       "collection_unknown": "Unknown Collection",
 //       "ref_collection": "Collection",
@@ -199,13 +238,16 @@
 //       "action_open": "Open URL",
 //       "action_copy_url": "Copy URL",
 //       "action_copy_md": "Copy as Markdown",
+//       "action_copy_title": "Copy Title",
 //       "action_open_raindrop": "Open in Raindrop.io",
+//       "action_edit": "Edit Bookmark…",
 //       "action_toggle_favorite": "Toggle Star",
 //       "action_browse_collection": "Browse Collection",
 //       "action_delete": "Move to Trash",
 //       "action_view": "Browse",
 //       "action_copy_tag": "Copy Tag",
 //       "action_save": "Save to Raindrop.io",
+//       "action_save_with_details": "Save with Details…",
 //       "save_title": "Save to {collection}",
 //       "save_invalid_title": "Enter a valid HTTP or HTTPS URL",
 //       "save_missing_title": "Active browser URL unavailable",
@@ -252,7 +294,9 @@
 //       "tool_search_bookmarks": "Search Raindrop.io bookmarks by keyword, tag, collection, type, sort order, and page.",
 //       "tool_list_collections": "List Raindrop.io collections with full hierarchy paths and bookmark counts.",
 //       "tool_list_tags": "List Raindrop.io tags and their bookmark counts.",
-//       "tool_save_bookmark": "Save a URL to Raindrop.io with optional collection ID, tags, and custom title.",
+//       "tool_save_bookmark": "Save a URL to Raindrop.io with optional collection ID, tags, title, and note.",
+//       "tool_get_bookmark_details": "Get full details of a Raindrop.io bookmark by its numeric ID.",
+//       "tool_update_bookmark": "Update a Raindrop.io bookmark's link, title, tags, collection, excerpt, or note.",
 //       "tool_delete_bookmark": "Move a Raindrop.io bookmark to Trash by its numeric ID."
 //     },
 //     "zh_CN": {
@@ -265,6 +309,7 @@
 //       "cmd_folders": "浏览收藏夹",
 //       "cmd_tags": "按标签浏览",
 //       "cmd_unsorted": "浏览未分类收藏",
+//       "cmd_trash": "浏览回收站收藏",
 //       "cmd_save": "收藏当前网页或指定网址",
 //       "cmd_sync": "重建本地收藏搜索索引",
 //       "hint_folder": "收藏夹名称或 ID",
@@ -274,6 +319,10 @@
 //       "setting_api_token_tip": "在 Raindrop.io 的 Integrations 设置中创建 Test token，并粘贴到这里。",
 //       "setting_default_collection": "默认收藏夹",
 //       "setting_default_collection_tip": "未指定筛选收藏夹时，快捷收藏默认保存到的位置。",
+//       "setting_default_action": "默认回车动作",
+//       "setting_default_action_tip": "选中书签后按回车默认执行的操作。",
+//       "setting_use_last_collection": "记住上次筛选的收藏夹",
+//       "setting_use_last_collection_tip": "开启后，下次搜索默认沿用上次在筛选栏选择的收藏夹。",
 //       "setting_sync_interval": "后台同步间隔",
 //       "setting_sync_interval_tip": "自动增量同步的最小间隔秒数（15–3600 秒）；每 15 分钟自动执行一次全量校验。",
 //       "req_api_token": "请填写 Raindrop.io API Token。",
@@ -281,6 +330,7 @@
 //       "group_quick": "快捷操作",
 //       "all_collections": "全部收藏夹",
 //       "unsorted": "未分类",
+//       "trash": "回收站",
 //       "collection_fallback": "收藏夹 {id}",
 //       "collection_unknown": "未知收藏夹",
 //       "ref_collection": "收藏夹",
@@ -316,13 +366,16 @@
 //       "action_open": "打开原网页",
 //       "action_copy_url": "复制链接",
 //       "action_copy_md": "复制 Markdown 链接",
+//       "action_copy_title": "复制标题",
 //       "action_open_raindrop": "在 Raindrop.io 中查看",
+//       "action_edit": "编辑书签…",
 //       "action_toggle_favorite": "切换星标",
 //       "action_browse_collection": "浏览所在收藏夹",
 //       "action_delete": "移入回收站",
 //       "action_view": "查看",
 //       "action_copy_tag": "复制标签",
 //       "action_save": "添加到 Raindrop.io",
+//       "action_save_with_details": "填写详情后保存…",
 //       "save_title": "收藏到 {collection}",
 //       "save_invalid_title": "请输入有效的 HTTP 或 HTTPS 网址",
 //       "save_missing_title": "Wox 未取得当前标签页地址",
@@ -369,7 +422,9 @@
 //       "tool_search_bookmarks": "搜索 Raindrop.io 收藏，支持关键词、标签、收藏夹、类型、排序和分页。",
 //       "tool_list_collections": "列出 Raindrop.io 所有收藏夹及其层级路径和收藏数量。",
 //       "tool_list_tags": "列出 Raindrop.io 所有标签及其收藏数量。",
-//       "tool_save_bookmark": "保存网页到 Raindrop.io，支持指定收藏夹 ID、标签和自定义标题。",
+//       "tool_save_bookmark": "保存网页到 Raindrop.io，支持指定收藏夹 ID、标签、自定义标题和备注。",
+//       "tool_get_bookmark_details": "根据数字 ID 获取 Raindrop.io 收藏的完整详情。",
+//       "tool_update_bookmark": "更新 Raindrop.io 收藏的链接、标题、标签、收藏夹、摘要或备注。",
 //       "tool_delete_bookmark": "根据数字 ID 将 Raindrop.io 收藏移入回收站。"
 //     }
 //   }
@@ -409,6 +464,8 @@ const APP_ROOT = 'https://app.raindrop.io/my';
 const FAVICON_ROOT = 'https://rdl.ink/favicon/';
 const TOKEN_KEY = 'apiToken';
 const DEFAULT_COLLECTION_KEY = 'defaultSaveCollection';
+const DEFAULT_ACTION_KEY = 'defaultAction';
+const USE_LAST_COLLECTION_KEY = 'useLastCollection';
 const SYNC_INTERVAL_KEY = 'syncIntervalSec';
 const PAGE_SIZE = 35;
 const MRU_LIMIT = 200;
@@ -428,6 +485,7 @@ const BOOKMARK_LAYOUT = { ResultPreviewWidthRatio: 0.62 };
 const PRIMARY_MOD = process.platform === 'darwin' ? 'cmd' : 'ctrl';
 const ALLOWED_TYPES = new Set(['all', 'link', 'article', 'image', 'video', 'document', 'audio']);
 const ALLOWED_SORTS = new Set(['auto', '-created', 'created', 'title', '-title', 'domain']);
+const ALLOWED_DEFAULT_ACTIONS = new Set(['open', 'copy_url', 'copy_md', 'copy_title']);
 
 const PLUGIN_ICON_DATA =
   'data:image/png;base64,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'
@@ -442,7 +500,8 @@ const ACTION_SVGS = {
   search: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--wox-theme-icon-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
   folder: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--wox-theme-icon-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
   execute: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--wox-theme-icon-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5h5.5L9 22l10-13h-6z"/></svg>',
-  edit: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--wox-theme-icon-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 6.5l4 4M4 20h4l10.5-10.5a2.83 2.83 0 1 0-4-4L4 16v4z"/></svg>'
+  edit: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--wox-theme-icon-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 6.5l4 4M4 20h4l10.5-10.5a2.83 2.83 0 1 0-4-4L4 16v4z"/></svg>',
+  star: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--wox-theme-icon-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
 };
 
 const I18N = {
@@ -456,6 +515,7 @@ const I18N = {
     group_quick: 'Quick Actions',
     all_collections: 'All Collections',
     unsorted: 'Unsorted',
+    trash: 'Trash',
     collection_fallback: 'Collection {id}',
     collection_unknown: 'Unknown Collection',
     ref_collection: 'Collection',
@@ -491,13 +551,27 @@ const I18N = {
     action_open: 'Open URL',
     action_copy_url: 'Copy URL',
     action_copy_md: 'Copy as Markdown',
+    action_copy_title: 'Copy Title',
     action_open_raindrop: 'Open in Raindrop.io',
+    action_edit: 'Edit Bookmark…',
     action_toggle_favorite: 'Toggle Star',
     action_browse_collection: 'Browse Collection',
     action_delete: 'Move to Trash',
     action_view: 'Browse',
     action_copy_tag: 'Copy Tag',
     action_save: 'Save to Raindrop.io',
+    action_save_with_details: 'Save with Details…',
+    form_link: 'URL',
+    form_link_tip: 'HTTP or HTTPS bookmark link',
+    form_title: 'Title',
+    form_title_tip: 'Leave empty to keep or auto-parse page title',
+    form_tags: 'Tags',
+    form_tags_tip: 'Comma-separated or #tags (e.g. rust, wox)',
+    form_collection: 'Collection',
+    form_excerpt: 'Excerpt',
+    form_excerpt_tip: 'Short description or summary',
+    form_note: 'Note',
+    form_note_tip: 'Personal note for this bookmark',
     save_title: 'Save to {collection}',
     save_invalid_title: 'Enter a valid HTTP or HTTPS URL',
     save_missing_title: 'Active browser URL unavailable',
@@ -513,7 +587,9 @@ const I18N = {
     error_query_title: 'Raindrop.io query failed',
     toast_copied_url: 'URL copied',
     toast_copied_md: 'Markdown link copied',
+    toast_copied_title: 'Title copied',
     toast_copied_tag: 'Copied #{tag}',
+    toast_updated: 'Updated · {title}',
     toast_starred: 'Starred · {title}',
     toast_unstarred: 'Removed star · {title}',
     toast_deleted: 'Moved to Trash · {title}',
@@ -552,6 +628,7 @@ const I18N = {
     group_quick: '快捷操作',
     all_collections: '全部收藏夹',
     unsorted: '未分类',
+    trash: '回收站',
     collection_fallback: '收藏夹 {id}',
     collection_unknown: '未知收藏夹',
     ref_collection: '收藏夹',
@@ -587,13 +664,27 @@ const I18N = {
     action_open: '打开原网页',
     action_copy_url: '复制链接',
     action_copy_md: '复制 Markdown 链接',
+    action_copy_title: '复制标题',
     action_open_raindrop: '在 Raindrop.io 中查看',
+    action_edit: '编辑书签…',
     action_toggle_favorite: '切换星标',
     action_browse_collection: '浏览所在收藏夹',
     action_delete: '移入回收站',
     action_view: '查看',
     action_copy_tag: '复制标签',
     action_save: '添加到 Raindrop.io',
+    action_save_with_details: '填写详情后保存…',
+    form_link: '网址',
+    form_link_tip: '请输入有效的 HTTP 或 HTTPS 网址',
+    form_title: '标题',
+    form_title_tip: '留空则保留原标题或由服务端自动抓取',
+    form_tags: '标签',
+    form_tags_tip: '用逗号分隔或使用 #标签（如 rust, wox）',
+    form_collection: '收藏夹',
+    form_excerpt: '摘要',
+    form_excerpt_tip: '简短描述或页面摘要',
+    form_note: '备注',
+    form_note_tip: '关于该书签的个人笔记',
     save_title: '收藏到 {collection}',
     save_invalid_title: '请输入有效的 HTTP 或 HTTPS 网址',
     save_missing_title: 'Wox 未取得当前标签页地址',
@@ -609,7 +700,9 @@ const I18N = {
     error_query_title: 'Raindrop.io 查询失败',
     toast_copied_url: '已复制链接',
     toast_copied_md: '已复制 Markdown 链接',
+    toast_copied_title: '已复制标题',
     toast_copied_tag: '已复制 #{tag}',
+    toast_updated: '已更新 · {title}',
     toast_starred: '已添加星标 · {title}',
     toast_unstarred: '已取消星标 · {title}',
     toast_deleted: '已移入回收站 · {title}',
@@ -683,6 +776,41 @@ function normalizeCollectionSetting(value) {
   const num = Number(raw);
   if (Number.isSafeInteger(num) && (num === -1 || num > 0)) return String(num);
   return '-1';
+}
+
+function normalizeDefaultAction(value) {
+  const raw = text(value).toLowerCase();
+  return ALLOWED_DEFAULT_ACTIONS.has(raw) ? raw : 'open';
+}
+
+function parseTagsInput(raw) {
+  const s = text(raw);
+  if (!s) return [];
+  let parts;
+  if (/[,，;\r\n]/u.test(s)) {
+    parts = s.split(/[,，;\r\n]+/u);
+  } else if (s.includes('#')) {
+    const tokens = s.match(/#?"(?:\\.|[^"\\])*"|#?\S+/gu) || [];
+    parts = tokens.map((t) => {
+      const noHash = t.startsWith('#') ? t.slice(1) : t;
+      return noHash.startsWith('"') && noHash.endsWith('"') && noHash.length >= 2
+        ? noHash.slice(1, -1).replace(/\\(["\\])/gu, '$1')
+        : noHash;
+    });
+  } else {
+    parts = s.split(/\s+/u);
+  }
+  const out = [];
+  const seen = new Set();
+  for (const part of parts) {
+    const cleaned = text(part).replace(/^#+/u, '').trim();
+    if (!cleaned) continue;
+    const key = cleaned.toLocaleLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(cleaned);
+  }
+  return out;
 }
 
 function normalizeSyncIntervalSec(value) {
@@ -1202,6 +1330,12 @@ function typeLabel(type, labels) {
 function buildBookmarkMarkdown(item, labels) {
   const lines = [];
   lines.push('### ' + item.title);
+  const coverUrl = webUrl(item.cover);
+  if (coverUrl) {
+    const safeCover = coverUrl.href.replace(/\(/gu, '%28').replace(/\)/gu, '%29');
+    lines.push('');
+    lines.push(`![cover](${safeCover})`);
+  }
   lines.push('');
   lines.push(`**${labels.preview_url}:** [${item.url}](${item.url})`);
 
@@ -1299,7 +1433,10 @@ function buildCollectionHierarchy(rootPayload, childrenPayload, labels = I18N.en
 }
 
 function collectionMapFromList(list, labels = I18N.en_US) {
-  const map = new Map([[-1, labels.unsorted]]);
+  const map = new Map([
+    [-1, labels.unsorted],
+    [-99, labels.trash]
+  ]);
   for (const entry of list || []) {
     if (entry && idOf(entry.id) > 0) map.set(entry.id, entry.path);
   }
@@ -1313,7 +1450,13 @@ function normalizeBookmarkItem(item, namesMap, labels = I18N.en_US) {
   const collectionId = idOf(item.collection?.$id);
   const collection =
     namesMap.get(collectionId) ||
-    (collectionId === -1 ? labels.unsorted : collectionId ? fill(labels.collection_fallback, { id: collectionId }) : labels.collection_unknown);
+    (collectionId === -1
+      ? labels.unsorted
+      : collectionId === -99
+        ? labels.trash
+        : collectionId
+          ? fill(labels.collection_fallback, { id: collectionId })
+          : labels.collection_unknown);
 
   let highlights = [];
   const rawHighlights = item.highlights;
@@ -1361,6 +1504,7 @@ function canonicalCommand(cmd) {
   if (lower === 'folders' || lower === 'collections' || lower === '收藏夹') return 'folders';
   if (lower === 'tags' || lower === '标签') return 'tags';
   if (lower === 'unsorted' || lower === '未分类') return 'unsorted';
+  if (lower === 'trash' || lower === '回收站') return 'trash';
   if (lower === 'save' || lower === 'add' || lower === '收藏') return 'save';
   if (lower === 'sync' || lower === 'refresh' || lower === '刷新' || lower === '同步') return 'sync';
   if (lower === 'search' || lower === '搜索') return 'search';
@@ -1389,7 +1533,7 @@ function parseQueryInput(query) {
       }
     }
   } else if (rawSearch) {
-    const prefixMatch = /^(search|recent|folders|collections|tags|unsorted|save|add|sync|refresh|搜索|标签|收藏夹|最近|未分类|收藏|刷新|同步)(?:\s+|$)/iu.exec(rawSearch);
+    const prefixMatch = /^(search|recent|folders|collections|tags|unsorted|trash|save|add|sync|refresh|搜索|标签|收藏夹|最近|未分类|回收站|收藏|刷新|同步)(?:\s+|$)/iu.exec(rawSearch);
     if (prefixMatch) {
       mode = canonicalCommand(prefixMatch[1]);
       commandToken = prefixMatch[1];
@@ -1474,7 +1618,7 @@ function parseSaveInput(value, activeBrowserUrl) {
 function parseCollectionIdParam(value, fallback = 0) {
   if (value === undefined || value === null || value === '') return fallback;
   const num = Number(value);
-  return Number.isSafeInteger(num) && num >= -1 ? num : fallback;
+  return Number.isSafeInteger(num) && (num >= -1 || num === -99) ? num : fallback;
 }
 
 class RaindropPlugin {
@@ -1495,13 +1639,19 @@ class RaindropPlugin {
     this.tokenValid = false;
     this.cachedAuth = null;
     this.defaultSaveCollection = '-1';
+    this.defaultAction = 'open';
+    this.useLastCollection = false;
+    this.lastCollectionId = '0';
     this.syncIntervalSec = DEFAULT_SYNC_INTERVAL_SEC;
     this.diskCache = false;
     this.cacheFolder = '';
     this.cacheDirReady = false;
     this.collectionList = [];
     this.collectionSearchList = [];
-    this.collectionMap = new Map([[-1, I18N.zh_CN.unsorted]]);
+    this.collectionMap = new Map([
+      [-1, I18N.zh_CN.unsorted],
+      [-99, I18N.zh_CN.trash]
+    ]);
     this.collectionsAt = 0;
     this.collectionsVersion = 0;
     this.tagList = [];
@@ -1949,6 +2099,7 @@ class RaindropPlugin {
   resolveCollectionName(collectionId, fallback = '') {
     if (this.collectionMap.has(collectionId)) return this.collectionMap.get(collectionId);
     if (collectionId === -1) return this.labels.unsorted;
+    if (collectionId === -99) return this.labels.trash;
     if (fallback) return fallback;
     return collectionId ? fill(this.labels.collection_fallback, { id: collectionId }) : this.labels.collection_unknown;
   }
@@ -1963,14 +2114,18 @@ class RaindropPlugin {
         () => ({ ok: false, value: '' })
       ),
       API.GetSetting(ctx, DEFAULT_COLLECTION_KEY).catch(() => '-1'),
+      API.GetSetting(ctx, DEFAULT_ACTION_KEY).catch(() => 'open'),
+      API.GetSetting(ctx, USE_LAST_COLLECTION_KEY).catch(() => 'false'),
       API.GetSetting(ctx, SYNC_INTERVAL_KEY).catch(() => DEFAULT_SYNC_INTERVAL_SEC),
       API.GetSetting(ctx, 'diskCache').catch(() => 'false')
-    ]).then(async ([labels, cacheFolderRes, tokenRes, defColRes, syncSecRes, diskCache]) => {
+    ]).then(async ([labels, cacheFolderRes, tokenRes, defColRes, defActionRes, useLastColRes, syncSecRes, diskCache]) => {
       this.labels = labels;
       this.rebuildCollectionMap();
       this.cacheFolder = text(cacheFolderRes);
       this.diskCache = String(diskCache) === 'true';
       this.defaultSaveCollection = normalizeCollectionSetting(defColRes);
+      this.defaultAction = normalizeDefaultAction(defActionRes);
+      this.useLastCollection = String(useLastColRes) === 'true';
       this.syncIntervalSec = normalizeSyncIntervalSec(syncSecRes);
 
       if (tokenRes.ok) {
@@ -2000,7 +2155,19 @@ class RaindropPlugin {
             this.warmup().catch(() => {});
           }
         }
-        if (key === DEFAULT_COLLECTION_KEY) this.defaultSaveCollection = normalizeCollectionSetting(value);
+        if (key === DEFAULT_COLLECTION_KEY) {
+          this.defaultSaveCollection = normalizeCollectionSetting(value);
+          this.refinementCache.clear();
+        }
+        if (key === DEFAULT_ACTION_KEY) {
+          this.defaultAction = normalizeDefaultAction(value);
+          this.rowCache.clear();
+        }
+        if (key === USE_LAST_COLLECTION_KEY) {
+          this.useLastCollection = String(value) === 'true';
+          if (!this.useLastCollection) this.lastCollectionId = '0';
+          this.refinementCache.clear();
+        }
         if (key === SYNC_INTERVAL_KEY) this.syncIntervalSec = normalizeSyncIntervalSec(value);
       }),
       typeof API.OnGetDynamicSetting === 'function'
@@ -2020,6 +2187,7 @@ class RaindropPlugin {
       API.OnMRURestore(ctx, async (_ctx, data) => this.restoreMRU(data)),
       API.OnUnload(ctx, async () => {
         this.lastQueryCtx = null;
+        this.lastCollectionId = '0';
         if (this.prewarmTimer) {
           clearTimeout(this.prewarmTimer);
           this.prewarmTimer = null;
@@ -2220,7 +2388,8 @@ class RaindropPlugin {
             url: { type: 'string', maxLength: 2048 },
             collection_id: { type: 'integer', minimum: -1 },
             tags: { type: 'array', items: { type: 'string', maxLength: 100 } },
-            title: { type: 'string', maxLength: 500 }
+            title: { type: 'string', maxLength: 500 },
+            note: { type: 'string', maxLength: 4000 }
           },
           required: ['url'],
           additionalProperties: false
@@ -2245,7 +2414,8 @@ class RaindropPlugin {
             const colId = parseCollectionIdParam(args.collection_id, Number(this.defaultSaveCollection));
             const tags = Array.isArray(args.tags) ? args.tags.map(text).filter(Boolean) : [];
             const title = text(args.title);
-            const saved = await this.createBookmark(auth, toolCtx?.Signal, url, colId, tags, title);
+            const note = text(args.note);
+            const saved = await this.createBookmark(auth, toolCtx?.Signal, url, colId, tags, title, note);
             return {
               Output: {
                 id: saved.id,
@@ -2255,6 +2425,91 @@ class RaindropPlugin {
                 tags: saved.tags
               }
             };
+          } catch (error) {
+            return this.toolError(error);
+          }
+        }
+      },
+      {
+        Name: 'get_bookmark_details',
+        Description: 'i18n:tool_get_bookmark_details',
+        InputSchema: {
+          type: 'object',
+          properties: {
+            id: { type: 'integer', minimum: 1 }
+          },
+          required: ['id'],
+          additionalProperties: false
+        },
+        OutputSchema: {
+          type: 'object',
+          properties: {
+            bookmark: { type: 'object' }
+          },
+          required: ['bookmark']
+        },
+        Annotations: { ReadOnly: true, Destructive: false, Idempotent: true, RequiresUI: false },
+        Handler: async (toolCtx, { Arguments: args = {} }) => {
+          try {
+            const id = idOf(args.id);
+            if (id <= 0) return { Error: { Code: 'INVALID_ARGUMENTS', Message: this.labels.err_not_found } };
+            const auth = await this.auth(toolCtx);
+            const bookmark = await this.getBookmarkDetails(auth, toolCtx?.Signal, id);
+            return { Output: { bookmark } };
+          } catch (error) {
+            return this.toolError(error);
+          }
+        }
+      },
+      {
+        Name: 'update_bookmark',
+        Description: 'i18n:tool_update_bookmark',
+        InputSchema: {
+          type: 'object',
+          properties: {
+            id: { type: 'integer', minimum: 1 },
+            link: { type: 'string', maxLength: 2048 },
+            title: { type: 'string', maxLength: 500 },
+            tags: { type: 'array', items: { type: 'string', maxLength: 100 } },
+            collection_id: { type: 'integer', minimum: -99 },
+            excerpt: { type: 'string', maxLength: 4000 },
+            note: { type: 'string', maxLength: 4000 }
+          },
+          required: ['id'],
+          additionalProperties: false
+        },
+        OutputSchema: {
+          type: 'object',
+          properties: {
+            bookmark: { type: 'object' }
+          },
+          required: ['bookmark']
+        },
+        Annotations: { ReadOnly: false, Destructive: false, Idempotent: true, RequiresUI: false },
+        Handler: async (toolCtx, { Arguments: args = {} }) => {
+          try {
+            const id = idOf(args.id);
+            if (id <= 0) return { Error: { Code: 'INVALID_ARGUMENTS', Message: this.labels.err_not_found } };
+            const patch = {};
+            if (args.link !== undefined) {
+              const validLink = webUrl(args.link);
+              if (!validLink) return { Error: { Code: 'INVALID_URL', Message: this.labels.err_invalid_url } };
+              patch.link = validLink.href;
+            }
+            if (args.title !== undefined) patch.title = text(args.title);
+            if (Array.isArray(args.tags)) patch.tags = args.tags.map(text).filter(Boolean);
+            if (args.collection_id !== undefined) {
+              const colId = parseCollectionIdParam(args.collection_id, NaN);
+              if (!Number.isSafeInteger(colId)) {
+                return { Error: { Code: 'INVALID_ARGUMENTS', Message: this.labels.err_not_found } };
+              }
+              patch.collectionId = colId;
+            }
+            if (args.excerpt !== undefined) patch.excerpt = text(args.excerpt);
+            if (args.note !== undefined) patch.note = text(args.note);
+            const auth = await this.auth(toolCtx);
+            const bookmark = await this.updateBookmark(auth, toolCtx?.Signal, id, patch);
+            return { Output: { bookmark } };
           } catch (error) {
             return this.toolError(error);
           }
@@ -2494,6 +2749,7 @@ class RaindropPlugin {
       this.syncPromise = null;
       this.syncWantsAutoRefresh = false;
       this.lastQueryCtx = null;
+      this.lastCollectionId = '0';
       if (account && !skipDiskLoad) {
         this.loadDiskCache();
         this.scheduleIndexPrewarm();
@@ -3056,7 +3312,7 @@ class RaindropPlugin {
       return normalized ? [normalized] : [];
     });
 
-    if (items.length && auth.account === this.account) {
+    if (items.length && auth.account === this.account && collection !== -99) {
       this.mergeIntoIndex(items);
     }
 
@@ -3075,13 +3331,15 @@ class RaindropPlugin {
     return { items, more };
   }
 
-  async createBookmark(auth, signal, url, collectionId, tags = [], customTitle = '') {
+  async createBookmark(auth, signal, url, collectionId, tags = [], customTitle = '', note = '', excerpt = '') {
     const body = {
       link: url.href,
       collection: { $id: collectionId },
       pleaseParse: {},
       ...(tags.length ? { tags } : {}),
-      ...(customTitle ? { title: customTitle } : {})
+      ...(customTitle ? { title: customTitle } : {}),
+      ...(note ? { note } : {}),
+      ...(excerpt ? { excerpt } : {})
     };
     const result = await this.request(auth, signal, '/raindrop', { method: 'POST', body });
     this.invalidateBookmarkCaches();
@@ -3094,8 +3352,8 @@ class RaindropPlugin {
       tags,
       collectionId,
       collection: this.resolveCollectionName(collectionId),
-      excerpt: '',
-      note: '',
+      excerpt,
+      note,
       type: 'link',
       important: false,
       broken: false,
@@ -3111,6 +3369,74 @@ class RaindropPlugin {
     return normalized;
   }
 
+  async getBookmarkDetails(auth, signal, id) {
+    const payload = await this.request(auth, signal, '/raindrop/' + id, { bypassCache: true });
+    const normalized = normalizeBookmarkItem(payload?.item, this.collectionMap, this.labels);
+    if (!normalized) throw new RaindropError('NOT_FOUND', this.labels.err_not_found);
+    if (auth.account === this.account && normalized.collectionId !== -99) {
+      this.mergeIntoIndex([normalized]);
+      this.schedulePersist();
+    }
+    return normalized;
+  }
+
+  async updateBookmark(auth, signal, id, patch = {}, fallbackItem = null) {
+    const body = {};
+    if (patch.link !== undefined) body.link = patch.link;
+    if (patch.title !== undefined) body.title = patch.title;
+    if (patch.tags !== undefined) body.tags = patch.tags;
+    if (patch.collectionId !== undefined) body.collection = { $id: patch.collectionId };
+    if (patch.excerpt !== undefined) body.excerpt = patch.excerpt;
+    if (patch.note !== undefined) body.note = patch.note;
+    if (patch.important !== undefined) body.important = Boolean(patch.important);
+
+    const result = await this.request(auth, signal, '/raindrop/' + id, { method: 'PUT', body });
+    const existing = this.indexMap.get(id) || this.mru.get('bookmark:' + id)?.item || fallbackItem;
+    const normalized = normalizeBookmarkItem(result?.item, this.collectionMap, this.labels);
+
+    let updated;
+    if (normalized) {
+      updated = normalized;
+    } else if (existing) {
+      const nextUrl = patch.link ? webUrl(patch.link) : null;
+      const nextColId = patch.collectionId !== undefined ? patch.collectionId : existing.collectionId;
+      updated = {
+        ...existing,
+        url: nextUrl ? nextUrl.href : existing.url,
+        domain: nextUrl ? nextUrl.hostname : existing.domain,
+        title: patch.title !== undefined ? patch.title || existing.title : existing.title,
+        tags: patch.tags !== undefined ? patch.tags : existing.tags,
+        collectionId: nextColId,
+        collection: this.resolveCollectionName(nextColId, existing.collection),
+        excerpt: patch.excerpt !== undefined ? patch.excerpt : existing.excerpt,
+        note: patch.note !== undefined ? patch.note : existing.note,
+        important: patch.important !== undefined ? Boolean(patch.important) : existing.important,
+        lastUpdate: new Date().toISOString()
+      };
+    } else {
+      throw new RaindropError('EXECUTION_FAILED', this.labels.err_bad_payload);
+    }
+
+    if (auth.account === this.account) {
+      const mruKey = 'bookmark:' + id;
+      this.searchCache.delete(id);
+      this.rowCache.delete(id);
+      if (updated.collectionId === -99) {
+        if (this.indexMap.delete(id)) {
+          if (this.indexTotalCount > 0) this.indexTotalCount -= 1;
+          this.markIndexDirty();
+        }
+        this.mru.delete(mruKey);
+      } else {
+        this.mergeIntoIndex([updated]);
+        remember(this.mru, mruKey, { kind: 'bookmark', item: updated }, MRU_LIMIT);
+      }
+      this.invalidateBookmarkCaches();
+      this.schedulePersist();
+    }
+    return updated;
+  }
+
   async removeBookmark(auth, signal, id) {
     await this.request(auth, signal, '/raindrop/' + id, { method: 'DELETE' });
     this.mru.delete('bookmark:' + id);
@@ -3124,20 +3450,130 @@ class RaindropPlugin {
     this.schedulePersist();
   }
 
+  buildBookmarkForm(initial = {}, { includeExcerpt = true, includeTrashOption = false } = {}) {
+    const labels = this.labels;
+    const initColId = parseCollectionIdParam(initial.collectionId, -1);
+    const colOptions = [{ Label: labels.unsorted, Value: '-1' }];
+    const seenCols = new Set(['-1']);
+    for (const col of this.collectionList) {
+      const val = String(col.id);
+      if (seenCols.has(val)) continue;
+      seenCols.add(val);
+      colOptions.push({ Label: col.path, Value: val });
+    }
+    if (includeTrashOption || initColId === -99) {
+      colOptions.push({ Label: labels.trash, Value: '-99' });
+      seenCols.add('-99');
+    }
+    if (!seenCols.has(String(initColId))) {
+      colOptions.push({
+        Label: this.resolveCollectionName(initColId, initial.collection),
+        Value: String(initColId)
+      });
+    }
+
+    const fields = [
+      {
+        Type: 'textbox',
+        Value: {
+          Key: 'link',
+          Label: labels.form_link,
+          DefaultValue: String(initial.url || ''),
+          Tooltip: labels.form_link_tip,
+          MaxLines: 1,
+          Style: { Width: 460 },
+          Validators: [{ Type: 'not_empty', Value: {} }]
+        }
+      },
+      {
+        Type: 'textbox',
+        Value: {
+          Key: 'title',
+          Label: labels.form_title,
+          DefaultValue: String(initial.title || ''),
+          Tooltip: labels.form_title_tip,
+          MaxLines: 1,
+          Style: { Width: 460 }
+        }
+      },
+      {
+        Type: 'textbox',
+        Value: {
+          Key: 'tags',
+          Label: labels.form_tags,
+          DefaultValue: Array.isArray(initial.tags) ? initial.tags.join(', ') : String(initial.tags || ''),
+          Tooltip: labels.form_tags_tip,
+          MaxLines: 1,
+          Style: { Width: 460 }
+        }
+      },
+      {
+        Type: 'select',
+        Value: {
+          Key: 'collection',
+          Label: labels.form_collection,
+          DefaultValue: String(initColId),
+          IsMulti: false,
+          Options: colOptions,
+          Style: { Width: 360 }
+        }
+      }
+    ];
+
+    if (includeExcerpt) {
+      fields.push({
+        Type: 'textbox',
+        Value: {
+          Key: 'excerpt',
+          Label: labels.form_excerpt,
+          DefaultValue: String(initial.excerpt || ''),
+          Tooltip: labels.form_excerpt_tip,
+          MaxLines: 3,
+          Style: { Width: 460 }
+        }
+      });
+    }
+
+    fields.push({
+      Type: 'textbox',
+      Value: {
+        Key: 'note',
+        Label: labels.form_note,
+        DefaultValue: String(initial.note || ''),
+        Tooltip: labels.form_note_tip,
+        MaxLines: 4,
+        Style: { Width: 460 }
+      }
+    });
+
+    return fields;
+  }
+
   bookmarkRow(item, options = {}) {
     const colName = this.resolveCollectionName(item.collectionId, item.collection);
     const trigger = options.trigger || 'rd';
     const labels = this.labels;
+    const defaultAction = this.defaultAction;
+    const colVer = this.collectionsVersion;
     const cached = this.rowCache.get(item.id);
     let baseRow;
 
-    if (cached && cached.ref === item && cached.collection === colName && cached.labels === labels && cached.trigger === trigger) {
+    if (
+      cached &&
+      cached.ref === item &&
+      cached.collection === colName &&
+      cached.labels === labels &&
+      cached.trigger === trigger &&
+      cached.defaultAction === defaultAction &&
+      cached.colVer === colVer
+    ) {
       baseRow = cached.baseRow;
     } else {
       const liveItem = item.collection === colName ? item : { ...item, collection: colName };
       const id = String(liveItem.id);
       const identityKey = 'bookmark:' + id;
       const contextData = { kind: 'bookmark', id };
+      const getCurrent = () => this.indexMap.get(liveItem.id) || this.mru.get(identityKey)?.item || liveItem;
 
       const makeAction = (name, icon, callback, extra = {}) => ({
         Name: name,
@@ -3154,25 +3590,38 @@ class RaindropPlugin {
       });
 
       const actions = [
-        makeAction(labels.action_open, 'open', () => openUrl(liveItem.url, labels), { IsDefault: true }),
+        makeAction(labels.action_open, 'open', () => openUrl(getCurrent().url, labels), {
+          IsDefault: defaultAction === 'open',
+          ...(defaultAction !== 'open' ? { Hotkey: actionHotkey('o') } : {})
+        }),
         makeAction(
           labels.action_copy_url,
           'copy',
           async (ctx) => {
-            await this.api.Copy(ctx, { type: 'text', text: liveItem.url });
+            await this.api.Copy(ctx, { type: 'text', text: getCurrent().url });
             await this.notice(ctx, labels.toast_copied_url);
           },
-          { Hotkey: actionHotkey('l') }
+          { IsDefault: defaultAction === 'copy_url', Hotkey: actionHotkey('l') }
         ),
         makeAction(
           labels.action_copy_md,
           'copy',
           async (ctx) => {
-            const md = `[${escapeMarkdownLinkText(liveItem.title)}](${liveItem.url})`;
+            const cur = getCurrent();
+            const md = `[${escapeMarkdownLinkText(cur.title)}](${cur.url})`;
             await this.api.Copy(ctx, { type: 'text', text: md });
             await this.notice(ctx, labels.toast_copied_md);
           },
-          { Hotkey: actionHotkey('m') }
+          { IsDefault: defaultAction === 'copy_md', Hotkey: actionHotkey('m') }
+        ),
+        makeAction(
+          labels.action_copy_title,
+          'copy',
+          async (ctx) => {
+            await this.api.Copy(ctx, { type: 'text', text: getCurrent().title });
+            await this.notice(ctx, labels.toast_copied_title);
+          },
+          { IsDefault: defaultAction === 'copy_title' }
         ),
         makeAction(
           labels.action_open_raindrop,
@@ -3180,27 +3629,78 @@ class RaindropPlugin {
           () => openUrl(APP_ROOT + '/0/item/' + id, labels),
           { Hotkey: actionHotkey('enter') }
         ),
+        {
+          Name: labels.action_edit,
+          Type: 'form',
+          Icon: iconFor('edit'),
+          Hotkey: actionHotkey('e'),
+          PreventHideAfterAction: true,
+          ContextData: contextData,
+          Form: this.buildBookmarkForm(liveItem, { includeExcerpt: true, includeTrashOption: liveItem.collectionId === -99 }),
+          OnSubmit: async (ctx, formCtx) => {
+            try {
+              const vals = formCtx?.Values || formCtx?.values || {};
+              const validLink = webUrl(String(vals.link || ''));
+              if (!validLink) {
+                await this.notice(ctx, labels.err_invalid_url);
+                return;
+              }
+              const auth = await this.auth(ctx);
+              const current = getCurrent();
+              const nextColId = parseCollectionIdParam(vals.collection, current.collectionId);
+              const nextTitle = text(String(vals.title ?? ''));
+              const nextTags = parseTagsInput(String(vals.tags ?? ''));
+              const nextExcerpt = String(vals.excerpt ?? '').trim();
+              const nextNote = String(vals.note ?? '').trim();
+              const updated = await this.updateBookmark(
+                auth,
+                undefined,
+                current.id,
+                {
+                  link: validLink.href,
+                  title: nextTitle || current.title,
+                  tags: nextTags,
+                  collectionId: nextColId,
+                  excerpt: nextExcerpt,
+                  note: nextNote
+                },
+                current
+              );
+              const colChanged = updated.collectionId !== current.collectionId;
+              const visible = this.visible.get(identityKey);
+              if (visible && typeof this.api.UpdateResult === 'function' && !colChanged) {
+                const nextSubText = snippet(updated.note || updated.excerpt, 72) || formatDate(updated.created);
+                visible.Title = updated.title;
+                visible.SubTitle = [updated.domain, nextSubText].filter(Boolean).join(' · ');
+                visible.Icon = bookmarkIcon(updated.domain);
+                visible.Tails = buildBookmarkTails(updated, labels);
+                visible.Preview = { PreviewType: 'markdown', PreviewData: buildBookmarkMarkdown(updated, labels) };
+                await this.api.UpdateResult(ctx, {
+                  Id: visible.Id,
+                  Title: visible.Title,
+                  SubTitle: visible.SubTitle,
+                  Icon: visible.Icon,
+                  Tails: visible.Tails,
+                  Preview: visible.Preview
+                });
+              }
+              if (typeof this.api.RefreshQuery === 'function') {
+                await this.api.RefreshQuery(ctx, { PreserveSelectedIndex: true });
+              }
+              await this.notice(ctx, fill(labels.toast_updated, { title: updated.title }));
+            } catch (error) {
+              await this.notice(ctx, error instanceof RaindropError ? error.message : labels.toast_action_failed);
+            }
+          }
+        },
         makeAction(
           labels.action_toggle_favorite,
-          'edit',
+          'star',
           async (ctx) => {
             const auth = await this.auth(ctx);
-            const current = this.indexMap.get(liveItem.id) || this.mru.get(identityKey)?.item || liveItem;
+            const current = getCurrent();
             const nextImportant = !current.important;
-            await this.request(auth, undefined, '/raindrop/' + id, {
-              method: 'PUT',
-              body: { important: nextImportant }
-            });
-            const updated = {
-              ...current,
-              collection: this.resolveCollectionName(current.collectionId, current.collection),
-              important: nextImportant,
-              lastUpdate: new Date().toISOString()
-            };
-            this.mergeIntoIndex([updated]);
-            remember(this.mru, identityKey, { kind: 'bookmark', item: updated }, MRU_LIMIT);
-            this.invalidateBookmarkCaches();
-            this.schedulePersist();
+            const updated = await this.updateBookmark(auth, undefined, current.id, { important: nextImportant }, current);
             const visible = this.visible.get(identityKey);
             if (visible && typeof this.api.UpdateResult === 'function') {
               visible.Tails = buildBookmarkTails(updated, labels);
@@ -3221,7 +3721,8 @@ class RaindropPlugin {
           labels.action_browse_collection,
           'folder',
           async (ctx) => {
-            const suffix = liveItem.collectionId === -1 ? 'unsorted' : 'folders ' + liveItem.collectionId + ' ';
+            const curCol = getCurrent().collectionId;
+            const suffix = curCol === -1 ? 'unsorted' : curCol === -99 ? 'trash' : 'folders ' + curCol + ' ';
             await this.api.ChangeQuery(ctx, { QueryType: 'input', QueryText: trigger + ' ' + suffix });
           },
           { PreventHideAfterAction: true }
@@ -3255,7 +3756,7 @@ class RaindropPlugin {
       remember(
         this.rowCache,
         item.id,
-        { ref: item, collection: colName, labels, trigger, baseRow },
+        { ref: item, collection: colName, labels, trigger, defaultAction, colVer, baseRow },
         INDEX_MAX_ITEMS + 200
       );
     }
@@ -3529,6 +4030,62 @@ class RaindropPlugin {
               await this.notice(ctx, this.message(error));
             }
           }
+        },
+        {
+          Name: labels.action_save_with_details,
+          Type: 'form',
+          Icon: iconFor('edit'),
+          ShowInToolbar: true,
+          Hotkey: actionHotkey('e'),
+          Form: this.buildBookmarkForm(
+            {
+              url: parsed.url.href,
+              title: parsed.title,
+              tags: parsed.tags,
+              collectionId: targetCollectionId,
+              note: ''
+            },
+            { includeExcerpt: false }
+          ),
+          OnSubmit: async (ctx, formCtx) => {
+            const toolbarId = 'raindrop-save-form-' + Date.now();
+            try {
+              const vals = formCtx?.Values || formCtx?.values || {};
+              const validLink = webUrl(String(vals.link || ''));
+              if (!validLink) {
+                await this.notice(ctx, labels.err_invalid_url);
+                return;
+              }
+              const colId = parseCollectionIdParam(vals.collection, targetCollectionId);
+              const safeColId = colId === -99 ? -1 : colId;
+              const tags = parseTagsInput(String(vals.tags ?? ''));
+              const customTitle = text(String(vals.title ?? ''));
+              const note = String(vals.note ?? '').trim();
+              const auth = await this.auth(ctx);
+              const key = auth.account + ' ' + validLink.href + ' ' + safeColId;
+              if (this.saving.has(key)) return;
+              this.saving.add(key);
+              if (typeof this.api.ShowToolbarMsg === 'function') {
+                await this.api.ShowToolbarMsg(ctx, {
+                  Id: toolbarId,
+                  Title: fill(labels.save_saving, { target: validLink.hostname }),
+                  Icon: ICON,
+                  IsPersist: true
+                }).catch(() => {});
+              }
+              try {
+                const saved = await this.createBookmark(auth, undefined, validLink, safeColId, tags, customTitle, note);
+                await this.notice(ctx, fill(labels.save_success, { collection: saved.collection, title: saved.title }));
+              } finally {
+                this.saving.delete(key);
+                if (typeof this.api.ClearToolbarMsg === 'function') {
+                  await this.api.ClearToolbarMsg(ctx, toolbarId).catch(() => {});
+                }
+              }
+            } catch (error) {
+              await this.notice(ctx, this.message(error));
+            }
+          }
         }
       ]
     };
@@ -3536,7 +4093,12 @@ class RaindropPlugin {
   }
 
   buildRefinements({ includeCollection = true, saveOnly = false } = {}) {
-    const cacheKey = saveOnly ? 'save:' + (this.defaultSaveCollection || '-1') : includeCollection ? 'withCol' : 'noCol';
+    const defaultCol = this.useLastCollection ? this.lastCollectionId || '0' : '0';
+    const cacheKey = saveOnly
+      ? 'save:' + (this.defaultSaveCollection || '-1')
+      : includeCollection
+        ? 'withCol:' + defaultCol
+        : 'noCol';
     const cached = this.refinementCache.get(cacheKey);
     if (cached && cached.colVer === this.collectionsVersion && cached.labels === this.labels) {
       return cached.value;
@@ -3572,8 +4134,12 @@ class RaindropPlugin {
           Title: labels.ref_collection,
           Type: 'singleSelect',
           Hotkey: refinementHotkey('c'),
-          DefaultValue: ['0'],
-          Options: [{ Value: '0', Title: labels.all_collections, Keywords: ['all', '全部'] }, ...collectionOptions]
+          DefaultValue: [defaultCol],
+          Options: [
+            { Value: '0', Title: labels.all_collections, Keywords: ['all', '全部'] },
+            ...collectionOptions,
+            { Value: '-99', Title: labels.trash, Keywords: ['trash', '回收站'] }
+          ]
         });
       }
 
@@ -3760,8 +4326,17 @@ class RaindropPlugin {
       }
 
       const explicitFolderId = folderMatch ? Number(folderMatch[1]) : null;
-      const fixedCollection = mode === 'unsorted' ? -1 : explicitFolderId;
-      const collection = fixedCollection !== null ? fixedCollection : parseCollectionIdParam(query.Refinements?.collection, 0);
+      const fixedCollection = mode === 'unsorted' ? -1 : mode === 'trash' ? -99 : explicitFolderId;
+      const rawRefCol = query.Refinements?.collection;
+      const fallbackCol = this.useLastCollection ? parseCollectionIdParam(this.lastCollectionId, 0) : 0;
+      const collection = fixedCollection !== null ? fixedCollection : parseCollectionIdParam(rawRefCol, fallbackCol);
+      if (fixedCollection === null && this.useLastCollection && rawRefCol !== undefined && rawRefCol !== '') {
+        const nextLast = String(collection);
+        if (nextLast !== this.lastCollectionId) {
+          this.lastCollectionId = nextLast;
+          this.refinementCache.clear();
+        }
+      }
       const typeFilter = ALLOWED_TYPES.has(query.Refinements?.type) ? query.Refinements.type : 'all';
       const sortMode = ALLOWED_SORTS.has(query.Refinements?.sort) ? query.Refinements.sort : 'auto';
 
@@ -3777,7 +4352,7 @@ class RaindropPlugin {
       const refinements = this.buildRefinements({ includeCollection: fixedCollection === null });
 
       const localQuery = parseLocalSearch(apiSearch);
-      const canUseLocal = this.indexMap.size > 0 && !localQuery.requiresRemote;
+      const canUseLocal = collection !== -99 && this.indexMap.size > 0 && !localQuery.requiresRemote;
       const localResult = canUseLocal
         ? this.searchIndexFast({
             collection,
@@ -3900,6 +4475,8 @@ module.exports = {
     prepareSearchEntry,
     searchLocalIndex,
     normalizeSyncIntervalSec,
+    normalizeDefaultAction,
+    parseTagsInput,
     abortableDelay,
     buildPageQueryText,
     buildBookmarkTails,
