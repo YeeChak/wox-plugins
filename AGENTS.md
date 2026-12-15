@@ -12,7 +12,7 @@ Repository maintenance guide for human contributors and AI coding agents working
 | `rust/crates/wox-plugin-raindrop/` | **Raindrop.io** (`rd`, WASM, `MinWoxVersion: 2.5.2`) — `src/lib.rs`, `src/icons.json`, `plugin.json` |
 | `plugins/Wox.Plugin.WindowSwitcher.py` | **Window Walker** (`ww`, single-file Python, Windows-only) |
 | `plugins/Wox.Plugin.DecisionRouter.py` | **Decision Router** (`*` / `dr` / `ask`, single-file Python) |
-| `images/` | Store icon assets (`memos.png`, `raindrop.png`, `window-walker.svg`, `decision-router.svg`) referenced by `Wox-launcher/Wox/store-plugin.json` |
+| `images/` | Store icon assets (`memos.png`, `raindrop.png`, `window-walker.svg`, `decision-router.svg`) and English plugin screenshots (`screenshot-*.png`, `screenshot-*.jpg`) referenced by `Wox-launcher/Wox/store-plugin.json` and the READMEs |
 | `scripts/package-wasm.ps1` | Builds `wasm32-wasip1` release binaries, packages both versioned (`@<ver>.wox`) and unversioned (`.wox`) archives, and optionally installs via `-Install` |
 
 ## Runtime Architecture Split (Do Not Migrate Python Plugins to WASM)
